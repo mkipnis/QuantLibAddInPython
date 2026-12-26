@@ -11,22 +11,23 @@ def is_property_type(type_text):
         "::ObjectHandler::property_t",
     )
 
+type_mapping = {
+    "QuantLib::Date": "date",
+    "QuantLib::Size": "long",
+    "QuantLib::Quote": "double",
+    "QuantLib::Real": "double",
+    "QuantLib::Natural": "long",
+    "QuantLib::Rate": "double",
+    "QuantLib::Spread": "double",
+}
+
 def convert_type(param_name, type_name, ql_addin_type):
+
     if is_property_type(type_name):
         quantlib_type = ql_addin_type.get("type", "")
 
         if not quantlib_type and param_name in {"Trigger", "Permanent"}:
             quantlib_type = "bool"
-
-        type_mapping = {
-            "QuantLib::Date": "date",
-            "QuantLib::Size": "long",
-            "QuantLib::Quote": "double",
-            "QuantLib::Real": "double",
-            "QuantLib::Natural": "long",
-            "QuantLib::Rate" : "double",
-            "QuantLib::Spread" : "double",
-        }
 
         quantlib_type = type_mapping.get(quantlib_type, quantlib_type)
 
@@ -59,3 +60,43 @@ def convert_type(param_name, type_name, ql_addin_type):
         }
 
     return param_details
+
+
+def convert_type_dict(param_name, ql_addin_type):
+
+    quantlib_type = ql_addin_type.get("type", "")
+
+    if not quantlib_type and param_name in {"Trigger", "Permanent", "Overwrite"}:
+        quantlib_type = "bool"
+
+    quantlib_type = type_mapping.get(quantlib_type, quantlib_type)
+
+    if quantlib_type not in {
+            "string", "bool", "int", "long", "double", "date"
+    }:
+        quantlib_type = "string"
+
+
+    py_default_map = {
+            "string": "''",
+            "bool": "False",
+            "int": "0",
+            "date": "None",
+            "long": "0",
+            "double": "0.0",
+        }
+    if ql_addin_type.get('tensor_rank','') == 'vector':
+        py_default = '[]'
+    else:
+        py_default = py_default_map[quantlib_type]
+    call_param = f"data.get('{param_name}', {py_default})"
+
+    param_details = {
+            "call_param": call_param,
+    }
+
+    if 'description' in ql_addin_type:
+        param_details["description"] = f'# {ql_addin_type["description"]}'
+
+    return param_details
+

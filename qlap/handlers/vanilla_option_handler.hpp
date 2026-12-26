@@ -4,7 +4,7 @@
 
 #include <instrument_handlers.hpp>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
     json::value handleVanillaOption( const InstrumentPtr& instrument, const json::value& input);
 }

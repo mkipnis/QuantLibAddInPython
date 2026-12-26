@@ -13,7 +13,7 @@
 
 #include <qlo/qladdin.hpp>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 namespace json = boost::json;

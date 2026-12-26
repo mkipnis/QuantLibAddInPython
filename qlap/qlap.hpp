@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 inline json::value qlAddinCalculate( const std::string& ObjectId, const json::value& input)

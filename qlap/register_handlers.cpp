@@ -8,16 +8,18 @@
 #include <handlers/ois_handler.hpp>
 #include <handlers/bond_handler.hpp>
 #include <handlers/vanilla_option_handler.hpp>
+#include <handlers/vanillaswap_handler.hpp>
 #include <oh/repository.hpp>
 
 #include <qlo/qladdin.hpp>
 #include <qlo/overnightindexedswap.hpp>
 #include <qlo/bonds.hpp>
 #include <qlo/vanillaoption.hpp>
+#include <qlo/vanillaswap.hpp>
 
 #include <mutex>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 void registerDefaultHandlers()
@@ -31,6 +33,7 @@ void registerDefaultHandlers()
         registerInstrumentHandler<QuantLibAddin::OvernightIndexedSwap>( handleOIS );
         registerInstrumentHandler<QuantLibAddin::Bond>( handleBond );
         registerInstrumentHandler<QuantLibAddin::VanillaOption>( handleVanillaOption );
+        registerInstrumentHandler<QuantLibAddin::VanillaSwap>( handleVanillaSwap );
     });
 }
 

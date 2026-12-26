@@ -2,7 +2,7 @@
 
 #pragma once
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 void registerDefaultHandlers();

@@ -76,9 +76,9 @@
 #include <qlap.hpp>
 
 namespace py = pybind11;
-namespace qlap = QuantLibAddinPython;
+namespace qlap = QuantLibAddInPython;
 
-PYBIND11_MODULE(quantlib_addin, m)
+PYBIND11_MODULE(QuantLibAddIn, m)
 {
   m.def( 
         "qlAddinCalculate",
@@ -97,7 +97,7 @@ PYBIND11_MODULE(quantlib_addin, m)
     py::class_<ObjectHandler::property_t>(m, "Property")
     .def(py::init<>())
     .def(py::init([](const py::object& value) {
-        return QuantLibAddinPython::property_from_python(value);
+        return QuantLibAddInPython::property_from_python(value);
     }));
     
 

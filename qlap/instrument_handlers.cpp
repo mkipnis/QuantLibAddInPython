@@ -3,8 +3,9 @@
 #include <instrument_handlers.hpp>
 
 #include <stdexcept>
+#include <chrono>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 std::vector<RegisteredInstrumentHandler>&
@@ -28,7 +29,17 @@ json::value dispatchInstrument(
          it != handlers.rend(); ++it)
     {
         if (it->matches(instrument))
-            return it->handler(instrument, input);
+	{
+	    const auto start = std::chrono::steady_clock::now();
+            auto result = it->handler(instrument, input);
+            const auto end = std::chrono::steady_clock::now();
+
+            const auto latency = std::chrono::duration_cast<std::chrono::microseconds>( end - start).count();
+
+            result.as_object()["latency"] = latency;
+
+            return result;
+	}
     }
 
     throw std::runtime_error(

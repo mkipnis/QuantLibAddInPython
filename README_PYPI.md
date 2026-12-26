@@ -11,7 +11,7 @@ The QuantLibAddIn Python Wrapper provides a Python interface to QuantLibAddIn, e
 ```
 
 from pprint import pprint
-import quantlib_addin as qla
+import QuantLibAddIn as qla
 from datetime import datetime,timedelta
 
 def main():
@@ -99,7 +99,7 @@ if __name__ == "__main__":
 ---
 #### OIS Mid-Curves
 ```
-import quantlib_addin as qla
+import QuantLibAddIn as qla
 from datetime import datetime, timedelta
 
 

@@ -1,10 +1,11 @@
 # Copyright (c) 2026 Mike Kipnis — QuantLibAddIn/Python
+import textwrap
 
 import tree_sitter_cpp as tscpp
 from tree_sitter import Language, Parser
 import json
 
-from pybind_generator.helpers.type_converter import convert_type
+from pybind_generator.helpers.type_converter import convert_type, convert_type_dict
 from pybind_generator.parsers.parse_addin_functions import print_function
 
 CPP_LANGUAGE = Language(tscpp.language())
@@ -138,6 +139,7 @@ def generate_binding( namespace, declarator, source, ql_addin_function_defs):
     qualified_name = "::".join(namespace + [name])
 
     py_args = []
+    dict_args = []
     docstring = ""
 
     # Look up the function definition and its parameter metadata.
@@ -163,6 +165,14 @@ def generate_binding( namespace, declarator, source, ql_addin_function_defs):
             param_details["argument"] = f'py::arg("{param_name}")'
 
             py_args.append(param_details)
+
+            param_details_dict = convert_type_dict(param_name, quantlib_addin_param)
+
+            param_details_dict["param_name"] = param_name
+            param_details_dict["description"] = description
+            #param_details_dict["argument"] = f'py::arg("{param_name}")'
+
+            dict_args.append(param_details_dict)
 
         # Build a docstring containing the function and parameter descriptions.
         doc_lines = []
@@ -222,4 +232,19 @@ def generate_binding( namespace, declarator, source, ql_addin_function_defs):
     # Close m.def() exactly once.
     lines.append(");")
 
-    return "\n".join(lines)
+    ql_rest_function = f'{name}FromDict'
+
+    lines_from_dict_function = [
+        f"def {ql_rest_function}(data: dict) -> str:",
+        '    """',
+        textwrap.indent(docstring, "    "),
+        '    """',
+        f"    return qla.{name}(",
+        ",\n".join(
+            f"        {arg['call_param']}" for arg in dict_args
+        ),
+        "    )",
+        #f"    return {{'{ql_rest_function}': return_value}}",
+    ]
+
+    return "\n".join(lines), "\n".join(lines_from_dict_function)

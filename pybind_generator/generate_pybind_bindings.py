@@ -3,27 +3,30 @@
 import argparse
 from pathlib import Path
 
-from helpers.pybind_writer import write_pybind_file
+from helpers.pybind_writer import write_pybind_file, write_dict_bind_file
 from parsers.header_parser import make_parser, find_namespaces, generate_binding
 from parsers.parse_addin_functions import load_xml_functions
+
+PY_BIND = "bindings/QuantLibAddIn.cpp"
+DICT_BIND = "bindings/QuantLibAddInDict.py"
 
 def main():
 
     cli = argparse.ArgumentParser(description="Generate pybind11 bindings from QuantLibAddinCpp")
 
     cli.add_argument("directory", help="Root directory containing .hpp files")
-    cli.add_argument("output", help="Output C++ file")
 
     cli.add_argument("--object-handler-function-dir", help="Object Handler Function Directory - ObjectHandler/gensrc/metadata/functions")
     cli.add_argument("--quantlib-addin-function-dir", help="QuantLibAddin Function Directory - QuantLibAddin/gensrc/metadata/functions")
 
     cli.add_argument("--namespace", default="QuantLibAddinCpp")
-    cli.add_argument("--module", default="quantlib_addin")
+    cli.add_argument("--module", default="QuantLibAddIn")
 
     args = cli.parse_args()
 
     root = Path(args.directory).resolve()
-    output = Path(args.output).resolve()
+    output = Path(PY_BIND).resolve()
+    output_dict = Path(DICT_BIND).resolve()
     target_namespace = args.namespace.split("::")
 
     object_handler_dir = Path(args.object_handler_function_dir).resolve()
@@ -34,6 +37,7 @@ def main():
 
     parser = make_parser()
     bindings = []
+    bindings_dict = []
     headers = sorted(root.rglob("*.hpp"))
 
     if not headers:
@@ -47,15 +51,20 @@ def main():
             if namespace != target_namespace:
                 continue
 
-            binding = generate_binding(namespace, declarator, source, functions)
+            binding_py, binding_dict = generate_binding(namespace, declarator, source, functions)
 
-            if binding:
-                bindings.append(binding)
+            if binding_py and binding_dict:
+                bindings.append(binding_py)
+                bindings_dict.append(binding_dict)
 
     write_pybind_file(headers, args.module, bindings, output)
+    write_dict_bind_file(bindings_dict, output_dict)
 
     print(f"Found {len(bindings)} functions")
     print(f"Generated: {output}")
+
+    print(f"Found {len(bindings_dict)} Dict functions")
+    print(f"Generated: {output_dict}")
 
 
 if __name__ == "__main__":

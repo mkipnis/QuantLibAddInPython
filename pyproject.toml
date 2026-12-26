@@ -44,4 +44,4 @@ CMAKE_VERBOSE_MAKEFILE = "ON"
 
 [tool.cibuildwheel]
 build = "cp313-*"
-test-command = "python -c \"import quantlib_addin; print(quantlib_addin.__file__)\""
+test-command = "python -c \"import QuantLibAddIn; print(QuantLibAddIn.__file__)\""

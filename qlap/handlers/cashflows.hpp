@@ -1,7 +1,4 @@
 // Copyright (c) 2026 Mike Kipnis — QuantLibAddIn/Python
-
-#pragma once
-
 #pragma once
 
 #include <algorithm>
@@ -16,7 +13,7 @@
 #include <ql/cashflows/overnightindexedcoupon.hpp>
 #include <ql/cashflows/simplecashflow.hpp>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 namespace json = boost::json;
@@ -40,6 +37,18 @@ json::value handle_cashflow(const T& cashflow)
             cashflow_out["accrualEndDate"] = coupon->accrualEndDate().serialNumber();
             cashflow_out["amount"] = coupon->amount();
             cashflow_out["rate"] = coupon->rate();
+        }
+	else if (const auto* coupon = dynamic_cast<const QuantLib::FloatingRateCoupon*>(&cf))
+        {
+            cashflow_out["type"] = "FloatingRateCoupon";
+            cashflow_out["indexName"] = coupon->index()->name();
+            cashflow_out["accrualStartDate"] = coupon->accrualStartDate().serialNumber();
+            cashflow_out["accrualEndDate"] = coupon->accrualEndDate().serialNumber();
+            cashflow_out["fixingDate"] = coupon->fixingDate().serialNumber();
+            cashflow_out["fixingDays"] = coupon->fixingDays();
+            cashflow_out["accrualPeriod"] = coupon->accrualPeriod();
+            cashflow_out["spread"] = coupon->spread();
+            cashflow_out["amount"] = coupon->amount();
         }
         else if (const auto* coupon = dynamic_cast<const QuantLib::OvernightIndexedCoupon*>(&cf))
         {
