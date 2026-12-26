@@ -4,7 +4,7 @@
 
 namespace py = pybind11;
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 template <typename T>

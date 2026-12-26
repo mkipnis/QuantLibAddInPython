@@ -8,7 +8,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "quantlib-addin"
-version = "0.1.3"
+version = "0.1.4"
 description = "Python bindings for the QuantLibAddin/C++ library"
 readme = "README_PYPI.md"
 requires-python = ">=3.10"
@@ -44,4 +44,4 @@ CMAKE_VERBOSE_MAKEFILE = "ON"
 
 [tool.cibuildwheel]
 build = "cp313-*"
-test-command = "python -c \"import quantlib_addin; print(quantlib_addin.__file__)\""
+test-command = "python -c \"import QuantLibAddIn; print(QuantLibAddIn.__file__)\""

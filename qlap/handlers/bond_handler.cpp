@@ -15,7 +15,7 @@
 
 #include <stdexcept>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 json::value handleBond( const InstrumentPtr& instrument, const json::value& input )
@@ -66,6 +66,14 @@ json::value handleBond( const InstrumentPtr& instrument, const json::value& inpu
     results["accruedDays"] = QuantLib::BondFunctions::accruedDays( *bond );
     results["duration"] = QuantLib::BondFunctions::duration( *bond, yieldRate );
     results["convexity"] = QuantLib::BondFunctions::convexity( *bond, yieldRate );
+
+    results["issueDate"] = bond->issueDate().serialNumber();
+    results["maturityDate"] = bond->maturityDate().serialNumber();
+    results["settlementDate"] = bond->settlementDate().serialNumber();
+    results["nextCashFlowDate"] = bond->nextCashFlowDate().serialNumber();
+    results["previousCashFlowDate"] = bond->previousCashFlowDate().serialNumber();
+
+    results["settlementDays"] = bond->settlementDays();
 
     results["cashflows"] = handle_leg(bond->cashflows());
 

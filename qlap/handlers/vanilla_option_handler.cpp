@@ -15,7 +15,7 @@
 
 #include <stdexcept>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 template<typename F>
@@ -96,6 +96,7 @@ json::value handleVanillaOption( const InstrumentPtr& instrument, const json::va
         }
     }
 
+    addGreek(results, "npv", [&]() { return vanillaOption->NPV(); });
     addGreek(results, "delta", [&]() { return vanillaOption->delta(); });
     addGreek(results, "deltaForward", [&]() { return vanillaOption->deltaForward(); });
     addGreek(results, "elasticity", [&]() { return vanillaOption->elasticity(); });

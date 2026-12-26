@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Mike Kipnis — QuantLibAddIn/Python
 
-import quantlib_addin as qla
+import QuantLibAddIn as qla
 from datetime import datetime, timedelta
 
 

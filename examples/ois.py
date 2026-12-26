@@ -2,7 +2,7 @@
 
 from pprint import pprint
 
-import quantlib_addin as qla
+import QuantLibAddIn as qla
 
 
 def main():

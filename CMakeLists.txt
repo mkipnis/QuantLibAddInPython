@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 3.20)
 
-project(QuantLibAddinPython LANGUAGES CXX)
+project(QuantLibAddInPython LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -74,7 +74,7 @@ FetchContent_Declare(
 )
 
 set(RUN_GENSRC ON CACHE BOOL
-    "Generate QuantLibAddin source files" FORCE)
+    "Generate QuantLibAddIn source files" FORCE)
 
 FetchContent_MakeAvailable(quantlibaddin_repo)
 
@@ -124,15 +124,15 @@ file(GLOB_RECURSE QLAP_HEADERS CONFIGURE_DEPENDS
 # -----------------------------------------------------------------------
 
 pybind11_add_module(
-    quantlib_addin
+    QuantLibAddIn
     MODULE
-    bindings/QuantLibAddinCpp.cpp
+    bindings/QuantLibAddIn.cpp
     ${QLAP_SOURCES}
     ${QLAP_HEADERS}
 )
 
 target_compile_features(
-    quantlib_addin
+    QuantLibAddIn
     PRIVATE
     cxx_std_17
 )
@@ -142,7 +142,7 @@ target_compile_features(
 # -----------------------------------------------------------------------
 
 target_include_directories(
-    quantlib_addin
+    QuantLibAddIn
     PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/qlap"
     "${CMAKE_CURRENT_SOURCE_DIR}/bindings"
@@ -156,7 +156,7 @@ target_include_directories(
 # -----------------------------------------------------------------------
 
 target_link_libraries(
-    quantlib_addin
+    QuantLibAddIn
     PRIVATE
     AddinCpp
     QuantLibObjects
@@ -170,9 +170,9 @@ target_link_libraries(
 # -----------------------------------------------------------------------
 
 set_target_properties(
-    quantlib_addin
+    QuantLibAddIn
     PROPERTIES
-    OUTPUT_NAME "quantlib_addin"
+    OUTPUT_NAME "QuantLibAddIn"
 )
 
 # -----------------------------------------------------------------------
@@ -180,8 +180,14 @@ set_target_properties(
 # -----------------------------------------------------------------------
 
 install(
-    TARGETS quantlib_addin
+    TARGETS QuantLibAddIn
     LIBRARY DESTINATION .
     RUNTIME DESTINATION .
+)
+
+install(
+    FILES
+        "${CMAKE_CURRENT_SOURCE_DIR}/bindings/QuantLibAddInDict.py"
+    DESTINATION .
 )
 

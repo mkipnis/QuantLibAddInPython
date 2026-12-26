@@ -2,7 +2,7 @@
 
 #include <handlers/generic_handler.hpp>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 json::value handleGenericInstrument( const InstrumentPtr&, const json::value& input )

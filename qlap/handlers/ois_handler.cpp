@@ -3,11 +3,12 @@
 #include <handlers/ois_handler.hpp>
 
 #include <handlers/cashflows.hpp>
+#include <handlers/schedule.hpp>
 
 #include <qlo/overnightindexedswap.hpp>
 #include <ql/instruments/overnightindexedswap.hpp>
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 
 json::value handleOIS( const InstrumentPtr& instrument, const json::value& input)
@@ -33,6 +34,9 @@ json::value handleOIS( const InstrumentPtr& instrument, const json::value& input
     results["overnightLegBPS"] = ois->overnightLegBPS();
     results["fixedLegBPS"] = ois->fixedLegBPS();
     results["NPV"] = ois->NPV();
+
+    results["fixedSchedule"] = handle_schedule(ois->fixedSchedule());
+    results["overnightSchedule"] = handle_schedule(ois->overnightSchedule());
 
     results["fixedLeg"] = handle_leg(ois->fixedLeg());
     results["overnightLeg"] = handle_leg(ois->overnightLeg());

@@ -10,7 +10,7 @@
 namespace py = pybind11;
 namespace json = boost::json;
 
-namespace QuantLibAddinPython
+namespace QuantLibAddInPython
 {
 // Convert Python dict -> Boost.JSON.
 inline json::value to_boost_json(const py::dict& input)
