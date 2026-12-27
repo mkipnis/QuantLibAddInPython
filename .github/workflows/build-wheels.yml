@@ -168,7 +168,7 @@ jobs:
 
           # Smoke test: import, initialize, and check version APIs.
           CIBW_TEST_COMMAND: >-
-            python -c "import quantlib_addin as qla;
+            python -c "import QuantLibAddIn as qla;
             qla.initializeAddin();
             assert qla.qlAddinVersion(False);
             assert qla.ohVersion(False);
